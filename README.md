@@ -19,14 +19,13 @@ The worker polls the `migration_jobs` table. Rotation creates a job; the worker 
 3. From this repository run:
 
    ```bash
-   $env:DOCKER_BUILDKIT='0'; docker compose up --build -d
+   docker compose up --build -d
    ```
 
 4. Wait for all services:
 
    ```bash
    docker compose ps
-   curl http://localhost:8080/api/health
    ```
 
 The single command above builds and starts `nginx`, `backend`, `worker`, `db`, and `vault`. Only NGINX (8080) and PostgreSQL (5432, debugging) are published. Backend and Vault stay on the Compose network.
@@ -42,6 +41,12 @@ To reset all seeded state, run `docker compose down -v` followed by the startup 
 | `POST /admin/rotate-key` | Rotates `property-key` and queues migration | `curl -u admin:Test!ng123 -X POST http://localhost:8080/admin/rotate-key` |
 
 The admin credentials are deliberately supplied in `submission.json` as required by the specification. Calling this endpoint without credentials returns `401`; an external non-allowlisted IP is rejected with `403`. The sixth rapid authenticated request receives `503` from NGINX rate limiting. HTTP Basic Auth is the standard method. For compatibility with the API client shown in the task setup, `admin: Test!ng123` as an HTTP header is also accepted.
+
+
+## Video Demo
+
+https://youtu.be/niUkcNhNOow
+
 
 ## Verify encryption and rotation
 
