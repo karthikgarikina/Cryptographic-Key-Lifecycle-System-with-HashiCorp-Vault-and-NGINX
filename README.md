@@ -45,7 +45,7 @@ The admin credentials are deliberately supplied in `submission.json` as required
 
 ## Video Demo
 
-https://youtu.be/niUkcNhNOow
+https://www.youtube.com/watch?v=TRNn_OdsKyg
 
 
 ## Verify encryption and rotation
