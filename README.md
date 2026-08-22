@@ -19,7 +19,7 @@ The worker polls the `migration_jobs` table. Rotation creates a job; the worker 
 3. From this repository run:
 
    ```bash
-   docker compose up --build -d
+   $env:DOCKER_BUILDKIT='0'; docker compose up --build -d
    ```
 
 4. Wait for all services:
